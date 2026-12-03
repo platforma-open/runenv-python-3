@@ -480,7 +480,7 @@ def test_wheel_with_logging(
                 result.add_log(f"  Testing import: {module}")
                 tested_count += 1
 
-                if is_whitelisted(wheel_name, module, actual_error, whitelist):
+                if is_whitelisted(wheel_name, module, error_msg, whitelist):
                     result.add_log(f"  ⚠️  Whitelisted: {actual_error}")
                     whitelisted_imports.append((module, actual_error))
                     used_whitelist_local.add((wheel_name, module))

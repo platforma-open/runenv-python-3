@@ -42,7 +42,8 @@
       "atriegc==0.0.4",
       "Levenshtein==0.27.3",
       "rapidfuzz==3.14.5",
-      "freesasa==2.2.1"
+      "freesasa==2.2.1",
+      "edlib==1.3.9.post1"
     ],
     "overrides": {},
     "forceSource": {
@@ -77,6 +78,16 @@
         "linux-aarch64": {
           "reason": "No cp312 / Linux ARM64 wheel on PyPI for hdbscan 0.8.44 (wheels exist for linux-x64, macOS universal2, and win-x64); compile the Cython sources on the native ARM runner.",
           "buildRequires": ["setuptools", "wheel", "Cython", "numpy"]
+        }
+      },
+      "edlib": {
+        "linux-aarch64": {
+          "reason": "No Linux ARM64 wheel on PyPI for any edlib release (wheels exist for linux-x64 and macOS); compile on the native ARM runner. The sdist ships pre-generated Cython C++ (edlib.bycython.cpp), so no Cython is needed.",
+          "buildRequires": ["setuptools", "wheel"]
+        },
+        "windows-x64": {
+          "reason": "No Windows wheel on PyPI for any edlib release; compile the pre-generated C++ with MSVC (vcvars activated by the shared runner workflow, as for freesasa). MSVC ignores setup.py's -O3 / -std=c++11 flags with a D9002 warning.",
+          "buildRequires": ["setuptools", "wheel"]
         }
       }
     }

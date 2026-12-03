@@ -1,5 +1,12 @@
 # @platforma-open/milaboratories.runenv-python-3
 
+## 1.16.3
+
+### Patch Changes
+
+- Updated dependencies [7145a97]
+  - @platforma-open/milaboratories.runenv-python-3.12.10@1.4.0
+
 ## 1.16.2
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @platforma-open/milaboratories.runenv-python-3.12.10
 
+## 1.4.0
+
+### Minor Changes
+
+- 7145a97: Add edlib
+
 ## 1.3.28
 
 ### Patch Changes

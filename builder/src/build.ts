@@ -98,9 +98,15 @@ async function buildInDocker(): Promise<void> {
   await util.runCommand('docker', ['run', ...runArgs, tagName, `/app/${util.packageDirName}`]);
 }
 
+// Pinned: 2.2.0+ (2026-12-03) fails on Intel macOS with "Can't connect to HTTPS URL because the SSL
+// module is not available" while fetching sources; 2.1.0 builds there. Bump only after a cold build
+// on macos-15-intel passes.
+const PORTABLE_PYTHON = 'portable-python==2.1.0';
+
 async function buildFromSources(version: string, osType: util.OS, archType: util.Arch, installDir: string): Promise<void> {
-  await util.runCommand('pipx', ['install', 'portable-python']);
-  await util.runCommand('pipx', ['run', 'portable-python', 'build', version]);
+  await util.runCommand('pipx', ['install', '--force', PORTABLE_PYTHON]);
+  // `pipx run` fetches the latest release unless --spec pins it.
+  await util.runCommand('pipx', ['run', '--spec', PORTABLE_PYTHON, 'portable-python', 'build', version]);
 
   const archiveDir = 'dist'; // portable-python always creates python archive in 'dist' dir
   const tarGzName = detectTarGzArchive(archiveDir);

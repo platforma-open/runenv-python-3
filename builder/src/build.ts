@@ -98,9 +98,16 @@ async function buildInDocker(): Promise<void> {
   await util.runCommand('docker', ['run', ...runArgs, tagName, `/app/${util.packageDirName}`]);
 }
 
+// Capped below 2.2: 2.2.0+ (2026-12-03) fails on Intel macOS with "Can't connect to HTTPS URL
+// because the SSL module is not available" while fetching sources; 2.1.0 builds there. A cap, not
+// ==2.1.0: the Python of the Rocky Linux 8 build container cannot install 2.1.0, and pip picks the
+// newest release that Python supports. Lift only after a cold build on macos-15-intel passes.
+const PORTABLE_PYTHON = 'portable-python<2.2';
+
 async function buildFromSources(version: string, osType: util.OS, archType: util.Arch, installDir: string): Promise<void> {
-  await util.runCommand('pipx', ['install', 'portable-python']);
-  await util.runCommand('pipx', ['run', 'portable-python', 'build', version]);
+  await util.runCommand('pipx', ['install', '--force', PORTABLE_PYTHON]);
+  // `pipx run` fetches the latest release unless --spec pins it.
+  await util.runCommand('pipx', ['run', '--spec', PORTABLE_PYTHON, 'portable-python', 'build', version]);
 
   const archiveDir = 'dist'; // portable-python always creates python archive in 'dist' dir
   const tarGzName = detectTarGzArchive(archiveDir);
